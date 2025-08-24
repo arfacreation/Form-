@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    input:focus {
+      border-color: #6c63ff;
+      box-shadow: 0 0 4px rgba(108, 99, 255, 0.3);
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #6c63ff;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #574bdb;
+    }
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    #card {
+      margin: 30px auto;
+      width: 380px;
+      font-family: Arial, sans-serif;
+    }
+    .id-card {
+      background: linear-gradient(135deg, #6c63ff, #8a7dff);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      color: #fff;
+    }
+    .card-header {
+      background: rgba(0,0,0,0.2);
+      text-align: center;
+      padding: 15px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .card-body {
+      padding: 20px;
+      background: #fff;
+      color: #333;
+      text-align: center;
+    }
+    .card-body p {
+      font-size: 15px;
+      margin: 10px 0;
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    .card-body p strong {
+      color: #6c63ff;
+    }
+    .card-body img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <form onsubmit="return false;">
+    <h1>Student Registration</h1>
+    <input type="text" placeholder="Enter Your Name" id="a">
+    <input type="text" placeholder="Enter Your Father Name" id="b">
+    <input type="email" placeholder="Enter Your Email" id="c">
+    <input type="password" placeholder="Your password Please" id="d">
+    <input type="text" placeholder="Student-ID" id="e">
+    <input type="file" id="img">
+    <button type="button" onclick="show()">See ID Card</button>
+    <button type="button" onclick="downloadCard()">Download ID Card</button>
+  </form>
+
+  <div id="card"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    function show() {
+      let name = document.getElementById("a").value;
+      let father = document.getElementById("b").value;
+      let email = document.getElementById("c").value;
+      let studentId = document.getElementById("e").value;
+      let roll = Math.floor(Math.random() * 1000);
+      let imgFile = document.getElementById("img").files[0];
+      let imgURL = imgFile ? URL.createObjectURL(imgFile) : "";
+      let imgTag = imgURL ? `<img src="${imgURL}" alt="Profile">` : "";
+      let card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="id-card" id="idcard">
+          <div class="card-header">
+            <h2>Student ID Card</h2>
+          </div>
+          <div class="card-body">
+            ${imgTag}
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Father Name:</strong> ${father}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Student ID:</strong> ${studentId}</p>
+            <p><strong>Roll No:</strong> ${roll}</p>
+          </div>
+        </div>`;
+    }
+
+    function downloadCard() {
+      let card = document.getElementById("idcard");
+      if (!card) return;
+      html2canvas(card).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "Student_ID.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
